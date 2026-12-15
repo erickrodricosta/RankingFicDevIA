@@ -8,9 +8,10 @@ on:
         required: false
         type: boolean
         default: false
-  # Descomente abaixo para rodar automaticamente em horários agendados (horário em UTC):
-  schedule:
-      - cron: "0 22 * * 1-5" # Seg-Sex às 18h (UTC-4) / 19h (Brasília)
+  # O agendamento automático agora é disparado pelo Cloudflare Worker (cloudflare-cron/) via workflow_dispatch
+  # para evitar atrasos/atropelamentos de dias na fila nativa de schedule do GitHub Actions:
+  # schedule:
+  #     - cron: "0 22 * * 1-5" # Seg-Sex às 18h (UTC-4) / 19h (Brasília)
 
 permissions:
   contents: write

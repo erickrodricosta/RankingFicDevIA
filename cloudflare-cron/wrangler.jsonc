@@ -1,0 +1,31 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "ranking-fic-dev-ia-cron",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "triggers": {
+    // Seg-Sex às 22:00 UTC = 18:00 UTC-4 / 19:00 Brasília
+    "crons": ["0 22 * * 1-5"]
+  },
+  "vars": {
+    "GITHUB_OWNER": "erickrodricosta",
+    "GITHUB_REPO": "RankingFicDevIA",
+    "GITHUB_WORKFLOW": "atualizar-ranking.yml",
+    "GITHUB_REF": "main"
+  }
+  // Configure o secret GITHUB_TOKEN no painel da Cloudflare (Workers & Pages -> Settings -> Variables and Secrets)
+  // ou via CLI: npx wrangler secret put GITHUB_TOKEN (nunca salve tokens neste arquivo).
+}
